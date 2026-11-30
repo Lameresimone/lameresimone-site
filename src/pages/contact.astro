@@ -152,7 +152,7 @@ const jsonLd = {
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </span>
-          <h2>Votre demande est bien envoyée</h2>
+          <p role="status">Votre demande est bien envoyée</p>
           <p>
             Merci ! Je vous réponds sous 48h par mail ou par téléphone. Pensez à vérifier vos courriers
             indésirables si vous ne voyez rien arriver.
@@ -558,9 +558,12 @@ const jsonLd = {
     height: 30px;
   }
 
-  .devis-sent h2 {
+  .devis-sent [role='status'] {
     margin-top: 1.25rem;
     font-size: clamp(1.375rem, 3vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     color: var(--color-wine);
   }
 

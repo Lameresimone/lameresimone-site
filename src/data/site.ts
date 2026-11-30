@@ -249,7 +249,7 @@ export const faqGroups = [
       {
         question: "Comment fonctionne le crédit d'impôt de 50% ?",
         reponse:
-          "En tant que prestataire agréée services à la personne, mes prestations ouvrent droit à un crédit d'impôt de 50%. Il s'obtient actuellement via votre déclaration de revenus de l'année suivante. L'avance immédiate de l'Urssaf, qui permettra de le déduire directement du prix, sera bientôt disponible.",
+          "En tant que prestataire déclarée services à la personne, mes prestations ouvrent droit à un crédit d'impôt de 50%. Il s'obtient actuellement via votre déclaration de revenus de l'année suivante. L'avance immédiate de l'Urssaf, qui permettra de le déduire directement du prix, sera bientôt disponible.",
         lien: { texte: 'Tous les détails sur la page', label: "Crédit d'impôt", href: '/credit-impot' },
       },
       {
@@ -336,7 +336,7 @@ export const trustItems = [
 ];
 
 export const trustMini = [
-  'Agréée services à la personne',
+  'Services à la personne',
   "50% de crédit d'impôt",
   'Formée HACCP',
 ];

@@ -126,7 +126,7 @@ const jsonLd = {
       </div>
 
       <div class="credit-box">
-        <h3>Qui paie quoi ?</h3>
+        <p class="credit-box-title">Qui paie quoi ?</p>
         <p class="credit-intro">
           Vous offrez la prestation : vous remettez au bénéficiaire la somme correspondante (par virement
           bancaire, par exemple). La mère Simone facture la prestation au bénéficiaire, au prix réel, et
@@ -164,7 +164,7 @@ const jsonLd = {
         <div class="gift-grid">
           <div>
             <fieldset class="fieldset">
-              <legend><span class="step-tag">1</span>La formule</legend>
+              <legend><h3><span class="step-tag">1</span>Les formules</h3></legend>
               <p class="hint">Chaque formule comprend la cuisine propre et rangée à la fin de la prestation.</p>
               <div class="formulas">
                 <label class="formula">
@@ -182,7 +182,7 @@ const jsonLd = {
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </span>
-                    <h3>Confort</h3>
+                    <p class="formula-name">Confort</p>
                     <p class="plats">4 plats cuisinés</p>
                     <p class="price">{confort.prix.ponctuel.avant}€<sup>*</sup></p>
                     <p class="value">
@@ -205,7 +205,7 @@ const jsonLd = {
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </span>
-                    <h3>Sérénité</h3>
+                    <p class="formula-name">Sérénité</p>
                     <p class="plats">5 plats cuisinés</p>
                     <p class="price">{serenite.prix.ponctuel.avant}€<sup>*</sup></p>
                     <p class="value">
@@ -218,7 +218,7 @@ const jsonLd = {
             </fieldset>
 
             <fieldset class="fieldset">
-              <legend><span class="step-tag">2</span>Les options</legend>
+              <legend><h3><span class="step-tag">2</span>Les options</h3></legend>
               <p class="hint">Facultatif. Les prix indiqués sont avant crédit d&rsquo;impôt.</p>
               <div class="options">
                 <div class="option">
@@ -301,7 +301,7 @@ const jsonLd = {
             </fieldset>
 
             <fieldset class="fieldset">
-              <legend><span class="step-tag">3</span>Pour qui, et de la part de qui</legend>
+              <legend><h3><span class="step-tag">3</span>Pour qui, et de la part de qui</h3></legend>
               <div class="fields">
                 <div class="field">
                   <label for="f-benef">Prénom(s) des bénéficiaires</label>
@@ -326,7 +326,7 @@ const jsonLd = {
           </div>
 
           <aside class="summary" aria-live="polite">
-            <h3>Votre bon cadeau</h3>
+            <p class="summary-title">Votre bon cadeau</p>
             <ul id="sum-lines"></ul>
             <div class="sum-block main">
               <p class="lbl">Valeur de la prestation</p>
@@ -423,7 +423,7 @@ const jsonLd = {
       </div>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Qui paie quoi ?<span class="plus">+</span></summary>
+          <summary><h3 class="faq-question">Qui paie quoi ?</h3><span class="plus">+</span></summary>
           <p class="lead">
             La création du bon est gratuite et vous ne payez rien à La mère Simone. Vous remettez au
             bénéficiaire la somme correspondante (par virement, par exemple). Je facture la prestation au
@@ -444,7 +444,7 @@ const jsonLd = {
           </ul>
         </details>
         <details class="faq-item">
-          <summary>Comment savoir si le bénéficiaire a le droit au crédit d&rsquo;impôt ?<span class="plus">+</span></summary>
+          <summary><h3 class="faq-question">Comment savoir si le bénéficiaire a le droit au crédit d&rsquo;impôt ?</h3><span class="plus">+</span></summary>
           <p>
             Le droit au crédit d&rsquo;impôt dépend de la situation fiscale du bénéficiaire. En cas de doute,
             le plus simple est de lui poser la question, afin qu&rsquo;il vérifie sa situation. Vous trouverez
@@ -452,7 +452,7 @@ const jsonLd = {
           </p>
         </details>
         <details class="faq-item">
-          <summary>Le crédit d&rsquo;impôt est-il pour moi ou pour le bénéficiaire ?<span class="plus">+</span></summary>
+          <summary><h3 class="faq-question">Le crédit d&rsquo;impôt est-il pour moi ou pour le bénéficiaire ?</h3><span class="plus">+</span></summary>
           <p>
             Le crédit d&rsquo;impôt est destiné au bénéficiaire qui reçoit la prestation. La facture est
             établie au nom du bénéficiaire, et c&rsquo;est lui qui règle la prestation : il en profite donc
@@ -460,7 +460,7 @@ const jsonLd = {
           </p>
         </details>
         <details class="faq-item">
-          <summary>Qu&rsquo;est-ce que l&rsquo;avance immédiate ?<span class="plus">+</span></summary>
+          <summary><h3 class="faq-question">Qu&rsquo;est-ce que l&rsquo;avance immédiate ?</h3><span class="plus">+</span></summary>
           <p>
             L&rsquo;avance immédiate est un dispositif de l&rsquo;Urssaf qui permet de déduire le crédit
             d&rsquo;impôt directement du prix, sans avance de trésorerie. Elle sera bientôt disponible. En
@@ -469,11 +469,11 @@ const jsonLd = {
           </p>
         </details>
         <details class="faq-item">
-          <summary>Combien de temps le bon est-il valable ?<span class="plus">+</span></summary>
+          <summary><h3 class="faq-question">Combien de temps le bon est-il valable ?</h3><span class="plus">+</span></summary>
           <p>Le bon est valable 6 mois à compter de sa date d&rsquo;émission, indiquée sur le bon.</p>
         </details>
         <details class="faq-item">
-          <summary>Pour combien de personnes ?<span class="plus">+</span></summary>
+          <summary><h3 class="faq-question">Pour combien de personnes ?</h3><span class="plus">+</span></summary>
           <p>
             Le bon peut être établi pour un foyer de 4 à 8 personnes. La base est de 4 personnes (1 plat = 4
             parts). Au-delà, un supplément de 20 € par personne avant crédit d&rsquo;impôt, soit 10 € après,
@@ -482,7 +482,7 @@ const jsonLd = {
           </p>
         </details>
         <details class="faq-item">
-          <summary>Peut-on ajouter les courses ?<span class="plus">+</span></summary>
+          <summary><h3 class="faq-question">Peut-on ajouter les courses ?</h3><span class="plus">+</span></summary>
           <p>
             Oui, je peux m&rsquo;occuper des courses du bénéficiaire : il suffit de sélectionner l&rsquo;option
             « Je fais vos courses » (40 € avant crédit d&rsquo;impôt, soit 20 € après, sous réserve
@@ -492,7 +492,7 @@ const jsonLd = {
           </p>
         </details>
         <details class="faq-item">
-          <summary>Comment remettre le bon ?<span class="plus">+</span></summary>
+          <summary><h3 class="faq-question">Comment remettre le bon ?</h3><span class="plus">+</span></summary>
           <p>
             Le bon vous est envoyé par mail : vous pouvez l&rsquo;imprimer pour l&rsquo;offrir en main propre,
             ou le transférer directement au bénéficiaire.
@@ -802,8 +802,11 @@ const jsonLd = {
     padding: 1.75rem 2rem;
   }
 
-  .credit-box h3 {
+  .credit-box-title {
     font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     color: var(--color-wine);
   }
 
@@ -862,10 +865,14 @@ const jsonLd = {
 
   .fieldset legend {
     padding: 0;
+    margin: 0;
+  }
+
+  .fieldset legend h3 {
     font-size: 1.1875rem;
     font-weight: 800;
     color: var(--color-ink);
-    margin-bottom: 0.375rem;
+    margin: 0 0 0.375rem;
   }
 
   .fieldset .hint {
@@ -933,8 +940,11 @@ const jsonLd = {
     outline-offset: 3px;
   }
 
-  .formula h3 {
+  .formula-name {
     font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     color: var(--color-wine);
   }
 
@@ -1154,8 +1164,11 @@ const jsonLd = {
     padding: 1.875rem 1.75rem;
   }
 
-  .summary h3 {
+  .summary-title {
     font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     color: #fff;
   }
 
@@ -1492,6 +1505,14 @@ const jsonLd = {
 
   .faq-item summary::-webkit-details-marker {
     display: none;
+  }
+
+  .faq-question {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: inherit;
+    letter-spacing: normal;
+    color: var(--color-ink);
   }
 
   .faq-item summary .plus {
