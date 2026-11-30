@@ -1,5 +1,5 @@
 ---
-import { site, contact, footerSiteLinks, footerLegalLinks } from '../data/site';
+import { site, contact, footerSiteLinks, footerLegalLinks, googleReviewUrl } from '../data/site';
 import SapLogo from './SapLogo.astro';
 
 const year = new Date().getFullYear();
@@ -26,13 +26,14 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer-col">
-      <h5>Le site</h5>
+      <p class="footer-col-title">Le site</p>
       {footerSiteLinks.map((item) => <a href={item.href}>{item.label}</a>)}
     </div>
 
     <div class="footer-col">
-      <h5>Contact</h5>
+      <p class="footer-col-title">Contact</p>
       <a href={`mailto:${contact.email}`} class="footer-mail">{contact.email}</a>
+      <a href={googleReviewUrl} target="_blank" rel="noopener">Laisser un avis Google</a>
       <a href="/contact" class="footer-devis-btn">Demander mon devis</a>
     </div>
   </div>
@@ -110,7 +111,7 @@ const year = new Date().getFullYear();
     background: rgba(247, 240, 230, 0.06);
   }
 
-  .footer-col h5 {
+  .footer-col-title {
     font-size: 0.68rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;

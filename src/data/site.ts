@@ -1,7 +1,7 @@
 export const site = {
   name: 'La mère Simone',
-  tagline: 'Batchcooking à domicile',
-  description: 'Des repas faits maison, cuisinés chez vous par une cheffe.',
+  tagline: 'Batchcooking à domicile à Lille',
+  description: 'Des repas faits maison, cuisinés chez vous par une chef.',
   url: 'https://lameresimone.fr',
   secteur: 'Métropole lilloise',
 };
@@ -11,6 +11,66 @@ export const contact = {
   instagram: '@batchcooking_lameresimone',
   instagramUrl: 'https://instagram.com/batchcooking_lameresimone',
   siret: '98938305400016',
+};
+
+/** Lien direct vers le formulaire d'avis Google (bouton "Partager mon expérience", footer). */
+export const googleReviewUrl = 'https://g.page/r/CSrq7YebIdUYEBI/review';
+
+/** Villes desservies, ordre alphabétique (bloc "zone d'intervention" de l'accueil + JSON-LD LocalBusiness). */
+export const villesIntervention = [
+  'Bondues',
+  'Croix',
+  'La Madeleine',
+  'Lambersart',
+  'Lille',
+  'Marcq-en-Barœul',
+  'Marquette-lez-Lille',
+  'Mouvaux',
+  'Saint-André-lez-Lille',
+  "Villeneuve-d'Ascq",
+  'Wambrechies',
+  'Wasquehal',
+];
+
+/**
+ * JSON-LD LocalBusiness partagé, combiné avec le schéma propre à chaque page via le
+ * support multi-schémas de BaseLayout (prop `jsonLd` acceptant un tableau).
+ */
+export const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://lameresimone.fr/#business',
+  name: 'La mère Simone',
+  alternateName: 'La mère Simone – Batchcooking à domicile',
+  description:
+    "Service de batchcooking à domicile à Lille et dans la métropole : Lola, chef à domicile, cuisine chez vous, en une session, tous les repas de votre semaine. Service à la personne, 50 % de crédit d'impôt.",
+  url: 'https://lameresimone.fr',
+  logo: 'https://lameresimone.fr/images/logo.png',
+  image: 'https://lameresimone.fr/images/photo-hero-landscape.webp',
+  telephone: '+33620814118',
+  email: 'bonjour@lameresimone.fr',
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'La Madeleine',
+    postalCode: '59110',
+    addressRegion: 'Hauts-de-France',
+    addressCountry: 'FR',
+  },
+  areaServed: villesIntervention.map((name) => ({ '@type': 'City', name })),
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  sameAs: [
+    'https://www.instagram.com/batchcooking_lameresimone/',
+    'https://www.facebook.com/profile.php?id=61596747005564',
+    'https://g.page/r/CSrq7YebIdUYEBI',
+  ],
 };
 
 export const nav = [

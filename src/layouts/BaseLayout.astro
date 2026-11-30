@@ -9,7 +9,10 @@ interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  /** Désactive le suffixe " | La mère Simone" quand le title fourni est déjà complet (ex. limite de 60 caractères atteinte). */
+  appendBrand?: boolean;
 }
 
 const {
@@ -17,9 +20,13 @@ const {
   description = 'Batchcooking à domicile, secteur Lille et alentours.',
   canonicalPath = Astro.url.pathname,
   jsonLd,
+  noindex = false,
+  appendBrand = true,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, Astro.site);
+const fullTitle = appendBrand ? `${title} | La mère Simone` : title;
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
@@ -29,9 +36,10 @@ const canonicalUrl = new URL(canonicalPath, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
-    <title>{title} | La mère Simone</title>
-    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
+    <title>{fullTitle}</title>
+    {jsonLdList.map((item) => <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />)}
   </head>
   <body>
     <Header />

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formules, contact } from '../data/site';
+import { formules, contact, localBusinessJsonLd } from '../data/site';
 
 const confort = formules[0];
 const serenite = formules[1];
@@ -62,10 +62,10 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Offrir un bon cadeau batchcooking"
-  description="Offrez une prestation de batchcooking à domicile : choisissez la formule, le bon est gratuit."
+  title="Bon cadeau batchcooking à domicile à Lille"
+  description="Offrez un batchcooking à domicile à Lille : choisissez la formule Confort ou Sérénité, le bon cadeau est envoyé par mail."
   canonicalPath="/bon-cadeau"
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, localBusinessJsonLd]}
 >
   <section class="page-header">
     <div class="container">
@@ -400,7 +400,7 @@ const jsonLd = {
         <div class="mini-voucher" aria-hidden="true">
           <div class="l">
             <p class="e">Bon cadeau</p>
-            <h4>Une prestation de batchcooking à domicile</h4>
+            <p class="voucher-title">Une prestation de batchcooking à domicile</p>
             <p>Offert à <strong>Camille et Julien</strong><br />De la part de <strong>Sophie</strong></p>
           </div>
           <div class="r">
@@ -1382,9 +1382,10 @@ const jsonLd = {
     color: var(--color-olive-dark);
   }
 
-  .mini-voucher .l h4 {
+  .mini-voucher .l .voucher-title {
     margin-top: 0.5rem;
     font-size: 1.25rem;
+    font-weight: 800;
     color: var(--color-wine);
     line-height: 1.1;
   }

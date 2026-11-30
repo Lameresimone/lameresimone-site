@@ -1,0 +1,163 @@
+---
+import { googleReviewUrl } from '../data/site';
+
+interface Props {
+  variante: 'creme' | 'kaki';
+}
+
+const { variante } = Astro.props;
+const starPath =
+  'M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z';
+---
+
+<aside aria-label="Partager votre expérience" class={`review-cta review-cta-${variante}`}>
+  <div class="container">
+    <div class="review-inner">
+      <div class="review-text">
+        <div class="review-stars" aria-hidden="true">
+          {Array.from({ length: 5 }).map(() => (
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path d={starPath} />
+            </svg>
+          ))}
+        </div>
+        <h2 class="review-title">Vous avez goûté aux petits plats de la mère Simone ?</h2>
+        <p class="review-desc">Racontez votre expérience pour guider les futurs clients !</p>
+      </div>
+      <a href={googleReviewUrl} target="_blank" rel="noopener" class="review-btn">Partager mon expérience</a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .review-cta {
+    padding-block: 48px;
+  }
+
+  .review-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-radius: 8px;
+    padding: 30px 36px;
+  }
+
+  .review-cta-creme .review-inner {
+    background: #f1e6da;
+  }
+
+  .review-cta-kaki .review-inner {
+    background: #7d7c64;
+  }
+
+  .review-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .review-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .review-stars svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .review-cta-creme .review-stars,
+  .review-cta-creme .review-title {
+    color: #7d394d;
+  }
+
+  .review-cta-kaki .review-stars {
+    color: #faf3ed;
+  }
+
+  .review-cta-kaki .review-title {
+    color: #fff;
+  }
+
+  .review-title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .review-desc {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 56ch;
+  }
+
+  .review-cta-creme .review-desc {
+    color: #2a2118;
+  }
+
+  .review-cta-kaki .review-desc {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .review-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 30px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 16px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+
+  .review-cta-creme .review-btn {
+    background: #7d7c64;
+    color: #fff;
+  }
+
+  .review-cta-creme .review-btn:hover {
+    background: #6a6954;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .review-cta-kaki .review-btn {
+    background: #faf3ed;
+    color: #4e2431;
+  }
+
+  .review-cta-kaki .review-btn:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 700px) {
+    .review-inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 26px 22px;
+      gap: 20px;
+    }
+
+    .review-stars {
+      justify-content: center;
+    }
+
+    .review-title {
+      font-size: 20px;
+    }
+
+    .review-btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>

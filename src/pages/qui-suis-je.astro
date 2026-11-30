@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, parcours, valeursCuisine } from '../data/site';
+import { site, parcours, valeursCuisine, localBusinessJsonLd } from '../data/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Lola',
-  jobTitle: 'Cheffe cuisinière à domicile',
+  jobTitle: 'Chef à domicile',
   description:
     "Diplômée d'un CAP Cuisine (Major de Promo, École Hôtelière de Cannes) et formée HACCP, Lola cuisine des repas faits maison au domicile de ses clients dans la métropole lilloise.",
   url: `${site.url}/qui-suis-je`,
@@ -23,10 +23,10 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Qui suis-je"
-  description="CAP Cuisine, formée HACCP, plusieurs années d'expérience en restauration et box de recettes. Découvrez le parcours de Lola, cheffe du batchcooking à domicile dans la métropole lilloise."
+  title="Lola, chef à domicile à Lille"
+  description="CAP Cuisine, formée HACCP, expérience en restauration : découvrez le parcours de Lola, chef en batchcooking à domicile à Lille."
   canonicalPath="/qui-suis-je"
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, localBusinessJsonLd]}
 >
   <section class="hero">
     <div class="container hero-grid">
@@ -49,8 +49,8 @@ const jsonLd = {
   <section class="parcours">
     <div class="container parcours-grid">
       <div class="parcours-text">
-        <p class="eyebrow">Mon parcours</p>
-        <h2>Faire de ma passion, mon métier</h2>
+        <h2 class="eyebrow">Mon parcours</h2>
+        <h3 class="parcours-heading">Faire de ma passion, mon métier</h3>
         <p>
           Après des études de commerce, j&rsquo;ai suivi ma vraie vocation : le <strong>CAP Cuisine</strong>,
           que j&rsquo;ai obtenu Major de Promo à l&rsquo;École Hôtelière de Cannes.
@@ -87,7 +87,7 @@ const jsonLd = {
   <section class="values">
     <div class="container">
       <div class="values-head">
-        <p class="eyebrow">Ma cuisine, c&rsquo;est quoi ?</p>
+        <h2 class="eyebrow">Ma cuisine, c&rsquo;est quoi ?</h2>
         <p class="tagline">Du réconfort, de la gourmandise et des plats bons pour le corps et pour la tête.</p>
       </div>
       <div class="values-grid">
@@ -202,7 +202,7 @@ const jsonLd = {
     color: var(--color-olive-dark);
   }
 
-  .parcours-text h2 {
+  .parcours-heading {
     margin-top: 0.6rem;
     font-size: clamp(1.5rem, 2.8vw, 1.875rem);
     color: var(--color-wine);

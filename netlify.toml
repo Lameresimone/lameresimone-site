@@ -14,6 +14,25 @@
   to = "/politique-confidentialite#cookies-et-traceurs"
   status = 301
 
+# Format canonique du site : sans barre oblique finale (trailingSlash:
+# 'never' et build.format: 'file' côté Astro, pages générées en /page.html,
+# jamais /page/index.html). Sans ces règles, /page/ ne correspond à aucun
+# fichier et répond 404 ; on redirige plutôt vers /page, qui correspond à
+# page.html via la résolution d'URL propre de Netlify. Deux règles, une par
+# profondeur de chemin (routes actuelles : un ou deux segments) ; la
+# destination n'a jamais de barre oblique finale, donc pas de boucle.
+[[redirects]]
+  from = "/:page/"
+  to = "/:page"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/:dir/:page/"
+  to = "/:dir/:page"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
