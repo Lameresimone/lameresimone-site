@@ -48,7 +48,7 @@ const jsonLd = {
         <p class="eyebrow">Le principe</p>
         <h2>Un service à la personne, avec 50% de crédit d&rsquo;impôt</h2>
         <p>
-          En tant que prestataire agréée <strong>services à la personne</strong>, mes prestations de préparation
+          En tant que prestataire déclarée <strong>services à la personne</strong>, mes prestations de préparation
           de repas à domicile ouvrent droit à un crédit d&rsquo;impôt de <strong>{creditImpot.taux}%</strong> du
           montant payé.
         </p>
@@ -143,7 +143,7 @@ const jsonLd = {
           creditImpotFaq.map((item) => (
             <details class="faq-item">
               <summary>
-                {item.question}
+                <h3 class="faq-question">{item.question}</h3>
                 <span class="plus">+</span>
               </summary>
               <p>{item.reponse}</p>
@@ -490,6 +490,14 @@ const jsonLd = {
 
   .faq-item summary::-webkit-details-marker {
     display: none;
+  }
+
+  .faq-question {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: inherit;
+    letter-spacing: normal;
+    color: var(--color-ink);
   }
 
   .faq-item summary .plus {

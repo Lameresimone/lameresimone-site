@@ -31,8 +31,8 @@ const jsonLd = {
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Qui suis-je</p>
-        <h1>Hello, moi c&rsquo;est Lola</h1>
+        <h1 class="eyebrow">Lola, chef à domicile à Lille</h1>
+        <p class="hero-title">Hello, moi c&rsquo;est Lola</p>
         <div class="bio">
           <p>
             Lilloise, 27 ans, cuisinière de cœur et de métier.<br />J&rsquo;ai créé La mère Simone parce que
@@ -49,8 +49,8 @@ const jsonLd = {
   <section class="parcours">
     <div class="container parcours-grid">
       <div class="parcours-text">
-        <h2 class="eyebrow">Mon parcours</h2>
-        <h3 class="parcours-heading">Faire de ma passion, mon métier</h3>
+        <p class="eyebrow">Mon parcours</p>
+        <h2 class="parcours-heading">Faire de ma passion, mon métier</h2>
         <p>
           Après des études de commerce, j&rsquo;ai suivi ma vraie vocation : le <strong>CAP Cuisine</strong>,
           que j&rsquo;ai obtenu Major de Promo à l&rsquo;École Hôtelière de Cannes.
@@ -87,8 +87,8 @@ const jsonLd = {
   <section class="values">
     <div class="container">
       <div class="values-head">
-        <h2 class="eyebrow">Ma cuisine, c&rsquo;est quoi ?</h2>
-        <p class="tagline">Du réconfort, de la gourmandise et des plats bons pour le corps et pour la tête.</p>
+        <p class="eyebrow">Ma cuisine, c&rsquo;est quoi ?</p>
+        <h2 class="tagline">Du réconfort, de la gourmandise et des plats bons pour le corps et pour la tête.</h2>
       </div>
       <div class="values-grid">
         {
@@ -138,11 +138,17 @@ const jsonLd = {
   }
 
   .eyebrow {
-    color: var(--color-cream);
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    font-family: var(--font-body);
     font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.6;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    margin: 0;
   }
 
   .hero-copy .eyebrow::before {
@@ -152,9 +158,12 @@ const jsonLd = {
     background: var(--color-cream);
   }
 
-  .hero-copy h1 {
+  .hero-title {
     margin-top: 1.125rem;
     font-size: clamp(2rem, 3.6vw, 3.125rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     color: #fff;
   }
 
@@ -294,6 +303,7 @@ const jsonLd = {
     font-size: clamp(1.2rem, 2.2vw, 1.5rem);
     font-weight: 600;
     line-height: 1.5;
+    letter-spacing: normal;
     color: #fff;
   }
 
