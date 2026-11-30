@@ -1,50 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, contact, creditImpot, trustItems, navCta } from '../data/site';
+import ReviewCta from '../components/ReviewCta.astro';
+import { site, creditImpot, trustItems, navCta, villesIntervention, localBusinessJsonLd } from '../data/site';
 
 const trustIconPaths = [
   'M12 2c-4 3-7 7-7 11a7 7 0 0 0 14 0c0-4-3-8-7-11Z M8 15c1 2 3 3 4 3',
   'M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.65 12 21 12 21Z',
   'M4 6h10M4 12h16M4 18h7 M17 4v4M9 10v4M17 16v4',
 ];
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: site.name,
-  description: 'Batchcooking à domicile : repas faits maison cuisinés chez vous par une cheffe, produits frais et de saison, sur mesure.',
-  url: site.url,
-  email: contact.email,
-  priceRange: '€€',
-  areaServed: {
-    '@type': 'AdministrativeArea',
-    name: 'Métropole lilloise',
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Lille',
-    addressRegion: 'Hauts-de-France',
-    addressCountry: 'FR',
-  },
-  sameAs: [contact.instagramUrl],
-};
 ---
 
 <BaseLayout
-  title="Batchcooking à domicile dans la métropole lilloise"
-  description="Repas faits maison, cuisinés chez vous par une cheffe formée. Produits frais et de saison, sur mesure, 50% de crédit d'impôt. Métropole lilloise."
+  title="Batchcooking à domicile à Lille"
+  description="Lola, chef à domicile, cuisine chez vous vos repas de la semaine à Lille et dans la métropole lilloise. Fait maison, sur mesure, 50 % de crédit d'impôt."
   canonicalPath="/"
-  jsonLd={jsonLd}
+  jsonLd={localBusinessJsonLd}
 >
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">
           <span class="rule"></span>
-          {site.secteur}
+          Secteur Lille et alentours
         </p>
         <h1>{site.tagline}</h1>
-        <p class="sub">Cuisine à domicile : des repas faits maison, <br />cuisinés chez vous par une cheffe.</p>
+        <p class="sub">Cuisine à domicile : des repas faits maison, <br />cuisinés chez vous par un chef.</p>
         <div class="hero-ctas">
           <a href={navCta.href} class="hero-btn hero-btn-primary">{navCta.label}</a>
           <a href="/offre" class="hero-btn hero-btn-secondary">Découvrir l&rsquo;offre</a>
@@ -87,7 +67,7 @@ const jsonLd = {
       <img class="about-photo" src="/images/photo-portrait.webp" alt="Lola, La mère Simone, en cuisine" />
       <div class="about-copy">
         <p class="eyebrow">Qui suis-je</p>
-        <h2>Une cheffe formée, à votre service</h2>
+        <h2>Une chef formée, à votre service</h2>
         <p>
           Diplômée d&rsquo;un CAP Cuisine, je cuisine pour vous des repas faits maison à partir de produits
           frais et de saison. Je viens directement chez vous préparer les repas de la semaine, dans le
@@ -98,6 +78,23 @@ const jsonLd = {
     </div>
   </section>
 
+  <section class="zone" aria-labelledby="zone-title">
+    <div class="container zone-grid">
+      <h2 id="zone-title" class="zone-title">Batchcooking à domicile à Lille et alentours</h2>
+      <p class="zone-text">
+        Je me déplace chez vous dans toute la métropole lilloise. En une seule session, je cuisine chez vous
+        tous les repas de votre semaine, avec des produits frais et de saison, adaptés à vos goûts et à vos
+        régimes particuliers. Vous n&rsquo;avez plus à penser aux menus ni à cuisiner chaque soir, et vous
+        bénéficiez de 50&nbsp;% de crédit d&rsquo;impôt sur la prestation.
+      </p>
+      <ul class="zone-villes">
+        {villesIntervention.map((ville) => <li>{ville}</li>)}
+      </ul>
+      <a href="/contact" class="zone-cta">Demander mon devis</a>
+    </div>
+  </section>
+
+  <ReviewCta variante="creme" />
 
 </BaseLayout>
 
@@ -357,6 +354,92 @@ const jsonLd = {
     box-shadow: var(--shadow-lg);
   }
 
+  .zone {
+    background: #7d7c64;
+    padding-block: 64px 68px;
+  }
+
+  .zone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'titre villes'
+      'texte villes'
+      'bouton villes';
+    column-gap: 64px;
+    align-items: center;
+  }
+
+  .zone-title {
+    grid-area: titre;
+    color: #fff;
+    font-size: clamp(28px, 3.2vw, 40px);
+    text-wrap: balance;
+  }
+
+  .zone-title::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 20px;
+    background: #faf3ed;
+    border-radius: 2px;
+  }
+
+  .zone-text {
+    grid-area: texte;
+    margin-top: 26px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .zone-villes {
+    grid-area: villes;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 14px;
+  }
+
+  .zone-villes li {
+    background: #faf3ed;
+    color: #7d394d;
+    font-size: 15.5px;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 8px;
+  }
+
+  .zone-cta {
+    grid-area: bouton;
+    justify-self: start;
+    width: fit-content;
+    margin-top: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #faf3ed;
+    color: #4e2431;
+    padding: 18px 36px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 16px;
+    text-decoration: none;
+    border-bottom: 3px solid #55543f;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+
+  .zone-cta:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
   @media (max-width: 980px) {
     .hero-grid {
       grid-template-columns: minmax(0, 1fr);
@@ -415,6 +498,37 @@ const jsonLd = {
       grid-auto-flow: row;
       grid-auto-columns: unset;
       width: 100%;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .zone {
+      padding-block: 44px 48px;
+    }
+
+    .zone-grid {
+      display: block;
+      text-align: left;
+    }
+
+    .zone-text {
+      font-size: 16.5px;
+    }
+
+    .zone-villes {
+      margin-top: 24px;
+      gap: 10px;
+    }
+
+    .zone-villes li {
+      font-size: 14.5px;
+      padding: 10px 16px;
+    }
+
+    .zone-cta {
+      margin-top: 34px;
+      width: 100%;
+      text-align: center;
     }
   }
 </style>

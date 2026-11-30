@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SapLogo from '../components/SapLogo.astro';
-import { creditImpot, creditImpotEtapes, creditImpotFaq, formules } from '../data/site';
+import { creditImpot, creditImpotEtapes, creditImpotFaq, formules, localBusinessJsonLd } from '../data/site';
 
 const confort = formules[0];
 
@@ -20,10 +20,10 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Crédit d'impôt & avance immédiate"
-  description="50% de crédit d'impôt sur vos repas faits maison. Avance immédiate Urssaf bientôt disponible : en attendant, le crédit s'obtient via votre déclaration de revenus."
+  title="Crédit d&rsquo;impôt 50&nbsp;% et avance immédiate"
+  description="Le batchcooking à domicile ouvre droit à 50&nbsp;% de crédit d&rsquo;impôt sur la prestation. Fonctionnement, conditions et exemple chiffré."
   canonicalPath="/credit-impot"
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, localBusinessJsonLd]}
 >
   <section class="page-header">
     <div class="container">

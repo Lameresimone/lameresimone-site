@@ -6,7 +6,12 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/merci-guide') && !page.includes('/bon-cadeau-visuel'),
+      filter: (page) =>
+        !page.includes('/merci-guide') &&
+        !page.includes('/bon-cadeau-visuel') &&
+        !page.includes('/mentions-legales') &&
+        !page.includes('/cgv') &&
+        !page.includes('/politique-confidentialite'),
     }),
   ],
 });

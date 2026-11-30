@@ -14,6 +14,24 @@
   to = "/politique-confidentialite#cookies-et-traceurs"
   status = 301
 
+# Format canonique du site : sans barre oblique finale (trailingSlash:
+# 'never' côté Astro). Les pages sont générées en /page/index.html, donc
+# /page/ répond aussi en 200 sans ces règles : on force la redirection vers
+# /page pour n'avoir qu'une seule URL indexable par page. Deux règles, une
+# par profondeur de chemin (routes actuelles : un ou deux segments) ; la
+# destination n'a jamais de barre oblique finale, donc pas de boucle.
+[[redirects]]
+  from = "/:page/"
+  to = "/:page"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/:dir/:page/"
+  to = "/:dir/:page"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

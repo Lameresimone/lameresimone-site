@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, regimes, regimeClassique } from '../data/site';
+import { site, regimes, regimeClassique, localBusinessJsonLd } from '../data/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -27,10 +27,11 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Régimes alimentaires"
-  description="Sans gluten, sans lactose, végétarien, vegan : mon histoire avec l'alimentation, et comment j'accompagne vos besoins spécifiques en cuisine."
+  title="Batchcooking sans gluten, vegan, sans lactose à Lille"
+  description="Sans gluten, sans lactose, végétarien ou vegan : je cuisine chez vous des repas adaptés à vos besoins, à Lille et dans la métropole lilloise."
   canonicalPath="/regimes-alimentaires"
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, localBusinessJsonLd]}
+  appendBrand={false}
 >
   <section class="page-header">
     <div class="container">

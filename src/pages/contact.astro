@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CheckIcon from '../components/CheckIcon.astro';
-import { site, contact, formules, engagementModes, trustMini } from '../data/site';
+import { site, contact, formules, engagementModes, trustMini, localBusinessJsonLd } from '../data/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -18,10 +18,10 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Demander mon devis"
+  title="Devis batchcooking à domicile à Lille"
   description="Recevez une proposition personnalisée pour votre batchcooking à domicile à Lille. Réponse sous 48h, sans engagement de votre part."
   canonicalPath="/contact"
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, localBusinessJsonLd]}
 >
   <section class="page-header">
     <div class="container">

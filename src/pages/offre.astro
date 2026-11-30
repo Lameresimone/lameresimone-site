@@ -12,46 +12,31 @@ import {
   advantageItems,
   profilsOffre,
   profilBonCadeau,
+  localBusinessJsonLd,
 } from '../data/site';
 
-const jsonLd = {
+const serviceJsonLd = formules.map((formule) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
-  serviceType: 'Batchcooking à domicile',
-  provider: {
-    '@type': 'LocalBusiness',
-    name: site.name,
-    url: site.url,
-  },
+  serviceType: formule.nom,
+  provider: { '@id': 'https://lameresimone.fr/#business' },
   areaServed: {
     '@type': 'AdministrativeArea',
     name: 'Métropole lilloise',
   },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Formules de batchcooking',
-    itemListElement: formules.map((formule) => ({
-      '@type': 'Offer',
-      name: formule.nom,
-      description: `${formule.nbPlats} plats cuisinés prêts à déguster, pour ${formule.nbPortions} portions.`,
-      price: String(formule.prix.ponctuel.avant),
-      priceCurrency: 'EUR',
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        price: String(formule.prix.ponctuel.avant),
-        priceCurrency: 'EUR',
-        description: "Prix réel, hors prix des courses. Soumis à un crédit d'impôt de 50% selon conditions.",
-      },
-    })),
+  offers: {
+    '@type': 'Offer',
+    price: String(formule.prix.ponctuel.avant),
+    priceCurrency: 'EUR',
   },
-};
+}));
 ---
 
 <BaseLayout
-  title="L&rsquo;offre"
-  description="Formules Confort et Sérénité : repas faits maison chez vous dès 170&nbsp;€, soit 85&nbsp;€ après crédit d&rsquo;impôt. Sans engagement ou en abonnement, métropole lilloise."
+  title="Tarifs batchcooking à domicile à Lille"
+  description="Formules Confort et Sérénité : 170&nbsp;€ la séance sans engagement, soit 85&nbsp;€ après crédit d&rsquo;impôt. Tarifs dégressifs. Repas faits maison chez vous à Lille."
   canonicalPath="/offre"
-  jsonLd={jsonLd}
+  jsonLd={[...serviceJsonLd, localBusinessJsonLd]}
 >
   <section class="hero">
     <div class="container hero-grid">
@@ -60,7 +45,7 @@ const jsonLd = {
           <span class="rule"></span>
           L&rsquo;offre
         </p>
-        <h1>Batchcooking à domicile</h1>
+        <h1>Formules et tarifs du batchcooking à domicile</h1>
         <p class="intro">
           Je viens cuisiner chez vous tous vos repas de la semaine ! Vous choisissez votre formule et je
           m&rsquo;occupe du reste.

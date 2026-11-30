@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { faqGroups } from '../data/site';
+import { faqGroups, localBusinessJsonLd } from '../data/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -19,10 +19,10 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="FAQ : Questions fréquentes"
-  description="Zone d'intervention, allergies, tarifs, crédit d'impôt, conservation des plats : les réponses aux questions les plus fréquentes sur le batchcooking à domicile."
+  title="FAQ batchcooking à domicile à Lille"
+  description="Zone d'intervention, allergies, tarifs, crédit d'impôt, conservation : les réponses à vos questions sur le batchcooking à domicile à Lille."
   canonicalPath="/faq"
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, localBusinessJsonLd]}
 >
   <section class="page-header">
     <div class="container">
@@ -43,12 +43,12 @@ const jsonLd = {
       {
         faqGroups.map((group) => (
           <div class="faq-group">
-            <p class="faq-group-title">{group.titre}</p>
+            <h2 class="faq-group-title">{group.titre}</h2>
             <div class="faq-list">
               {group.items.map((item) => (
                 <details class="faq-item">
                   <summary>
-                    {item.question}
+                    <h3 class="faq-question">{item.question}</h3>
                     <span class="plus">+</span>
                   </summary>
                   <p>
@@ -71,7 +71,7 @@ const jsonLd = {
       }
 
       <div class="faq-cta">
-        <h3>Une autre question ?</h3>
+        <h2>Une autre question ?</h2>
         <p>N&rsquo;hésitez pas à me contacter directement, je réponds sous 48h.</p>
         <a href="/contact">Demander mon devis</a>
       </div>
@@ -160,8 +160,13 @@ const jsonLd = {
     padding: 1rem 0;
     cursor: pointer;
     list-style: none;
+  }
+
+  .faq-question {
     font-size: 0.94rem;
     font-weight: 700;
+    line-height: inherit;
+    letter-spacing: normal;
     color: var(--color-ink);
   }
 
@@ -211,7 +216,7 @@ const jsonLd = {
     padding: 2rem 2.25rem;
   }
 
-  .faq-cta h3 {
+  .faq-cta h2 {
     font-size: 1.1875rem;
     color: var(--color-wine);
   }
