@@ -15,10 +15,11 @@
   status = 301
 
 # Format canonique du site : sans barre oblique finale (trailingSlash:
-# 'never' côté Astro). Les pages sont générées en /page/index.html, donc
-# /page/ répond aussi en 200 sans ces règles : on force la redirection vers
-# /page pour n'avoir qu'une seule URL indexable par page. Deux règles, une
-# par profondeur de chemin (routes actuelles : un ou deux segments) ; la
+# 'never' et build.format: 'file' côté Astro, pages générées en /page.html,
+# jamais /page/index.html). Sans ces règles, /page/ ne correspond à aucun
+# fichier et répond 404 ; on redirige plutôt vers /page, qui correspond à
+# page.html via la résolution d'URL propre de Netlify. Deux règles, une par
+# profondeur de chemin (routes actuelles : un ou deux segments) ; la
 # destination n'a jamais de barre oblique finale, donc pas de boucle.
 [[redirects]]
   from = "/:page/"

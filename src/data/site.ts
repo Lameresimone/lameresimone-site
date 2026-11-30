@@ -1,7 +1,7 @@
 export const site = {
   name: 'La mère Simone',
   tagline: 'Batchcooking à domicile à Lille',
-  description: 'Des repas faits maison, cuisinés chez vous par un chef.',
+  description: 'Des repas faits maison, cuisinés chez vous par une chef.',
   url: 'https://lameresimone.fr',
   secteur: 'Métropole lilloise',
 };
@@ -66,7 +66,11 @@ export const localBusinessJsonLd = {
       closes: '18:00',
     },
   ],
-  sameAs: ['https://www.instagram.com/batchcooking_lameresimone/', 'https://www.facebook.com/profile.php?id=61596747005564'],
+  sameAs: [
+    'https://www.instagram.com/batchcooking_lameresimone/',
+    'https://www.facebook.com/profile.php?id=61596747005564',
+    'https://g.page/r/CSrq7YebIdUYEBI',
+  ],
 };
 
 export const nav = [
