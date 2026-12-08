@@ -15,7 +15,7 @@ const { ponctuel, mensuel2, mensuel4 } = formule.prix;
   <h3>{formule.nom}</h3>
   <span class="from">à partir de</span>
   <div class="price" data-real={ponctuel.avant} data-real2={mensuel2.avant} data-real4={mensuel4.avant}>
-    {ponctuel.avant}&nbsp;&euro;
+    <span class="price-amount">{ponctuel.avant}&nbsp;&euro;</span><span class="price-unit"> / séance</span>
   </div>
   <p class="credit-pill">
     soit <strong class="amount" data-credit={ponctuel.client} data-credit2={mensuel2.client} data-credit4={mensuel4.client}>{ponctuel.client}&nbsp;&euro;</strong> après
@@ -81,6 +81,15 @@ const { ponctuel, mensuel2, mensuel4 } = formule.prix;
     line-height: 1;
     color: #fff;
     letter-spacing: -0.02em;
+  }
+
+  /* Unité accolée au prix : environ 38% de sa taille, non graissée, en
+     crème. Taille en em pour rester proportionnelle au prix (y compris au
+     point de rupture mobile où .price passe à 50px). */
+  .price-unit {
+    font-size: 0.38em;
+    font-weight: 400;
+    color: var(--color-cream);
   }
 
   /* Crédit d'impôt : mention séparée, nettement plus petite, jamais mise en avant. */
