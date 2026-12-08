@@ -1,6 +1,22 @@
 ---
 import { nav, navCta, brandBarMessage } from '../data/site';
 
+// Avec build.format: 'file', Astro.url.pathname reflète le fichier de sortie
+// (ex. "/offre.html"), pas l'URL propre servie par Netlify ("/offre") : on
+// normalise avant de comparer, pour que ça marche aussi bien avec ou sans
+// ".html" ou barre oblique finale. Une sous-page (ex. un article de blog)
+// garde son lien de section parent actif.
+function normalizePath(path: string) {
+  const stripped = path.replace(/\.html$/, '').replace(/\/$/, '');
+  return stripped === '' ? '/' : stripped;
+}
+
+function isActive(current: string, href: string) {
+  const normalized = normalizePath(current);
+  if (href === '/') return normalized === '/';
+  return normalized === href || normalized.startsWith(`${href}/`);
+}
+
 const currentPath = Astro.url.pathname;
 ---
 
@@ -16,7 +32,11 @@ const currentPath = Astro.url.pathname;
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} class:list={{ active: currentPath === item.href }}>
+            <a
+              href={item.href}
+              class:list={{ active: isActive(currentPath, item.href) }}
+              aria-current={isActive(currentPath, item.href) ? 'page' : undefined}
+            >
               {item.label}
             </a>
           </li>
@@ -33,7 +53,11 @@ const currentPath = Astro.url.pathname;
   <div class="mobile-menu" id="mobile-menu">
     {
       nav.map((item) => (
-        <a href={item.href} class:list={{ active: currentPath === item.href }}>
+        <a
+          href={item.href}
+          class:list={{ active: isActive(currentPath, item.href) }}
+          aria-current={isActive(currentPath, item.href) ? 'page' : undefined}
+        >
           {item.label}
         </a>
       ))
