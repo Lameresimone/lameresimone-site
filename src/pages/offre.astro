@@ -114,7 +114,7 @@ const serviceJsonLd = formules.map((formule) => ({
       </div>
 
       <p class="plans-note">
-        Tarifs pour 4 plats (Confort) ou 5 plats (Sérénité) de 4 portions, hors prix des courses.<br />
+        Tarifs par séance pour 4 plats (Confort) ou 5 plats (Sérénité) de 4 portions, hors prix des courses.<br />
         Plats généreux pensés pour 4 personnes : si vous êtes moins nombreux, vous en profitez sur plusieurs
         repas. Supplément de +20&nbsp;€ par personne en plus au-delà de 4 personnes, soit 10&nbsp;€ après
         crédit d&rsquo;impôt*.
@@ -224,13 +224,14 @@ const serviceJsonLd = formules.map((formule) => ({
 
       document.querySelectorAll('.plan').forEach((plan) => {
         const priceEl = plan.querySelector<HTMLElement>('.price');
+        const amountEl = plan.querySelector<HTMLElement>('.price-amount');
         const creditEl = plan.querySelector<HTMLElement>('.credit-pill .amount');
         const slot = plan.querySelector<HTMLElement>('.engagement-slot');
-        if (!priceEl || !creditEl || !slot) return;
+        if (!priceEl || !amountEl || !creditEl || !slot) return;
 
         const real = priceEl.dataset[suffix ? `real${suffix}` : 'real'];
         const credit = creditEl.dataset[suffix ? `credit${suffix}` : 'credit'];
-        priceEl.textContent = `${real} €`;
+        amountEl.textContent = `${real} €`;
         creditEl.textContent = `${credit} €`;
         slot.innerHTML = mode === 'ponctuel' ? '' : `<span class="engagement-badge">${savingsText[mode]}</span>`;
       });
