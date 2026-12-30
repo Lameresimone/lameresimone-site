@@ -116,19 +116,19 @@ export const creditImpot = {
 
 export const creditImpotEtapes = [
   {
-    titre: 'Inscription au service',
+    titre: 'Je vous inscris au service',
     texte:
       "Une fois vos conditions d'éligibilité vérifiées, vous recevez un mail de l'Urssaf pour activer votre compte sur particulier.urssaf.fr.",
   },
   {
-    titre: 'Demande de paiement',
+    titre: 'Après chaque prestation',
     texte:
-      "Après chaque prestation, j'émets une demande de paiement sur laquelle votre avance de 50% est automatiquement déduite. Vous la validez en ligne (ou elle l'est automatiquement sous 48h).",
+      "J'émets une demande de paiement sur laquelle votre avance de 50% est automatiquement déduite. Vous la validez en ligne (ou elle l'est automatiquement sous 48h).",
   },
   {
-    titre: 'Paiement',
+    titre: "L'Urssaf gère le règlement",
     texte:
-      "L'Urssaf gère le règlement. Elle prélève votre reste à charge sur votre compte, puis me verse directement l'intégralité de la prestation. Rien à déclarer de votre côté.",
+      "Elle prélève votre reste à charge sur votre compte, puis me verse directement l'intégralité de la prestation. Rien à déclarer de votre côté.",
   },
 ];
 
@@ -157,6 +157,11 @@ export const creditImpotFaq = [
     question: "Comment j'active le service ?",
     reponse:
       "L'avance immédiate sera bientôt disponible. Je m'occupe alors de votre inscription auprès de l'Urssaf : une fois vos conditions vérifiées, vous recevez un mail pour activer votre compte sur particulier.urssaf.fr. En attendant, le crédit d'impôt de 50%* s'obtient via votre déclaration de revenus.",
+  },
+  {
+    question: "Et si je ne souhaite pas utiliser l'avance immédiate ?",
+    reponse:
+      "C'est possible, le service est optionnel. Vous réglez alors la prestation au prix réel, et vous obtenez votre crédit d'impôt dans votre déclaration de revenus de l'année suivante.",
   },
 ];
 
@@ -249,7 +254,7 @@ export const faqGroups = [
       {
         question: "Comment fonctionne le crédit d'impôt de 50% ?",
         reponse:
-          "En tant que prestataire déclarée services à la personne, mes prestations ouvrent droit à un crédit d'impôt de 50%. Il s'obtient actuellement via votre déclaration de revenus de l'année suivante. L'avance immédiate de l'Urssaf, qui permettra de le déduire directement du prix, sera bientôt disponible.",
+          "En tant que prestataire déclarée services à la personne, mes prestations ouvrent droit à un crédit d'impôt de 50%*. Avec l'avance immédiate de l'Urssaf, il est déduit directement du paiement : vous n'avez pas à avancer la somme ni à attendre votre déclaration de revenus.",
         lien: { texte: 'Tous les détails sur la page', label: "Crédit d'impôt", href: '/credit-impot' },
       },
       {
@@ -444,7 +449,7 @@ export const formules = [
     nbPlats: 4,
     nbPortions: 4,
     prix: { ponctuel: { client: 85, avant: 170 }, mensuel2: { client: 81, avant: 162 }, mensuel4: { client: 79, avant: 158 } },
-    avantages: ['4 plats cuisinés prêts à déguster', 'Une cuisine propre et rangée'],
+    avantages: ['4 plats cuisinés, 4 portions chacun', 'Une cuisine propre et rangée'],
   },
   {
     id: 'serenite',
@@ -452,7 +457,7 @@ export const formules = [
     nbPlats: 5,
     nbPortions: 4,
     prix: { ponctuel: { client: 99, avant: 198 }, mensuel2: { client: 95, avant: 190 }, mensuel4: { client: 93, avant: 186 } },
-    avantages: ['5 plats cuisinés prêts à déguster', 'Une cuisine propre et rangée'],
+    avantages: ['5 plats cuisinés, 4 portions chacun', 'Une cuisine propre et rangée'],
   },
 ] as const;
 

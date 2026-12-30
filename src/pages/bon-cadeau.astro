@@ -9,7 +9,7 @@ const faqItems = [
   {
     question: 'Qui paie quoi ?',
     jsonLdText:
-      "La création du bon est gratuite et vous ne payez rien à La mère Simone. Vous remettez au bénéficiaire la somme correspondante (par virement, par exemple). Je facture la prestation au bénéficiaire, au prix réel, et c'est lui qui la règle. S'il a le droit au crédit d'impôt : il bénéficie de 50% de crédit d'impôt sur la prestation (par exemple, 170 € pour la formule Confort sans option, soit 85 € après crédit d'impôt). Il l'obtient dans sa déclaration de revenus de l'année suivante ; l'avance immédiate sera bientôt disponible. S'il n'a pas le droit au crédit d'impôt : il règle la prestation au prix réel (par exemple, 170 € pour la formule Confort sans option, ou 210 € avec l'option courses).",
+      "La création du bon est gratuite et vous ne payez rien à La mère Simone. Vous remettez au bénéficiaire la somme correspondante (par virement, par exemple). Je facture la prestation au bénéficiaire, au prix réel, et c'est lui qui la règle. S'il a le droit au crédit d'impôt : il bénéficie de 50%* de crédit d'impôt sur la prestation (par exemple, 170 € pour la formule Confort sans option, soit 85 € après crédit d'impôt*). Il peut le recevoir directement avec l'avance immédiate, ou dans sa déclaration de revenus de l'année suivante. S'il n'a pas le droit au crédit d'impôt : il règle la prestation au prix réel (par exemple, 170 € pour la formule Confort sans option, ou 210 € avec l'option courses).",
   },
   {
     question: "Comment savoir si le bénéficiaire a le droit au crédit d'impôt ?",
@@ -24,7 +24,7 @@ const faqItems = [
   {
     question: "Qu'est-ce que l'avance immédiate ?",
     jsonLdText:
-      "L'avance immédiate est un dispositif de l'Urssaf qui permet de déduire le crédit d'impôt directement du prix, sans avance de trésorerie. Elle sera bientôt disponible. En attendant, le crédit d'impôt est obtenu dans la déclaration de revenus de l'année suivante.",
+      "L'avance immédiate est un dispositif de l'Urssaf, optionnel et gratuit, qui permet de déduire le crédit d'impôt directement du paiement de la prestation, sans avance de trésorerie. Je m'occupe de l'inscription du bénéficiaire : il reçoit un mail de l'Urssaf pour activer son compte. Elle est disponible pour mes prestations.",
   },
   {
     question: 'Combien de temps le bon est-il valable ?',
@@ -136,9 +136,10 @@ const jsonLd = {
           <div class="credit-col">
             <p class="credit-tag">Le bénéficiaire a le droit au crédit d&rsquo;impôt</p>
             <p>
-              Il bénéficie d&rsquo;un crédit d&rsquo;impôt de 50%*, obtenu dans sa déclaration de revenus de
-              l&rsquo;année suivante (avance immédiate bientôt disponible). Par exemple, pour la formule
-              Confort sans option : 170&nbsp;€, soit 85&nbsp;€ après crédit d&rsquo;impôt*.
+              Il bénéficie d&rsquo;un crédit d&rsquo;impôt de 50%*. Avec l&rsquo;avance immédiate de
+              l&rsquo;Urssaf, il est déduit directement du paiement de la prestation&nbsp;; sinon, il
+              l&rsquo;obtient dans sa déclaration de revenus de l&rsquo;année suivante. Par exemple, pour la
+              formule Confort sans option : 170&nbsp;€, soit 85&nbsp;€ après crédit d&rsquo;impôt*.
             </p>
           </div>
           <div class="credit-col">
@@ -433,8 +434,8 @@ const jsonLd = {
             <li>
               <strong>S&rsquo;il a le droit au crédit d&rsquo;impôt :</strong> il bénéficie de 50%* de crédit
               d&rsquo;impôt sur la prestation (par exemple, 170 € pour la formule Confort sans option, soit
-              85 € après crédit d&rsquo;impôt*). Il l&rsquo;obtient dans sa déclaration de revenus de
-              l&rsquo;année suivante ; l&rsquo;avance immédiate sera bientôt disponible.
+              85 € après crédit d&rsquo;impôt*). Il peut le recevoir directement avec l&rsquo;avance
+              immédiate, ou dans sa déclaration de revenus de l&rsquo;année suivante.
             </li>
             <li>
               <strong>S&rsquo;il n&rsquo;a pas le droit au crédit d&rsquo;impôt :</strong> il règle la
@@ -462,10 +463,10 @@ const jsonLd = {
         <details class="faq-item">
           <summary><h3 class="faq-question">Qu&rsquo;est-ce que l&rsquo;avance immédiate ?</h3><span class="plus">+</span></summary>
           <p>
-            L&rsquo;avance immédiate est un dispositif de l&rsquo;Urssaf qui permet de déduire le crédit
-            d&rsquo;impôt directement du prix, sans avance de trésorerie. Elle sera bientôt disponible. En
-            attendant, le crédit d&rsquo;impôt est obtenu dans la déclaration de revenus de l&rsquo;année
-            suivante.
+            L&rsquo;avance immédiate est un dispositif de l&rsquo;Urssaf, optionnel et gratuit, qui permet de
+            déduire le crédit d&rsquo;impôt directement du paiement de la prestation, sans avance de
+            trésorerie. Je m&rsquo;occupe de l&rsquo;inscription du bénéficiaire : il reçoit un mail de
+            l&rsquo;Urssaf pour activer son compte. Elle est disponible pour mes prestations.
           </p>
         </details>
         <details class="faq-item">

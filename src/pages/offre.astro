@@ -113,16 +113,19 @@ const serviceJsonLd = formules.map((formule) => ({
         {formules.map((formule) => <PricingPlan formule={formule} />)}
       </div>
 
+      <div class="supplement-note">
+        <div class="col">
+          <p><span class="lead">Plus de 4 personnes ?</span>Supplément de +20&nbsp;€ par personne en plus au-delà de 4 personnes, soit 10&nbsp;€ après crédit d&rsquo;impôt*.</p>
+        </div>
+        <div class="sep" aria-hidden="true"></div>
+        <div class="col">
+          <p><span class="lead">Moins de 4 personnes ?</span>Même prix : vous avez simplement plus de repas d&rsquo;avance : gamelles du midi, plat de secours au congélateur&hellip;</p>
+        </div>
+      </div>
+
       <div class="pricing-cta">
         <a href="/contact" class="cta-link">Demander mon devis</a>
       </div>
-
-      <p class="plans-note">
-        Tarifs par séance pour 4 plats (Confort) ou 5 plats (Sérénité) de 4 portions, hors prix des courses.<br />
-        Plats généreux pensés pour 4 personnes : si vous êtes moins nombreux, vous en profitez sur plusieurs
-        repas. Supplément de +20&nbsp;€ par personne en plus au-delà de 4 personnes, soit 10&nbsp;€ après
-        crédit d&rsquo;impôt*.
-      </p>
 
       <div class="legal">
         <p>
@@ -493,13 +496,41 @@ const serviceJsonLd = formules.map((formule) => ({
     align-items: stretch;
   }
 
-  .plans-note {
-    max-width: 1040px;
-    margin: 1.375rem auto 0;
-    font-size: 0.85rem;
-    color: var(--color-ink-soft);
-    line-height: 1.6;
-    text-align: center;
+  .supplement-note {
+    max-width: 900px;
+    margin: 32px auto 0;
+    background: var(--color-cream-card);
+    border: 1px solid rgba(125, 57, 77, 0.22);
+    border-radius: var(--radius-md);
+    padding: 20px 26px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+  }
+
+  .supplement-note .col {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .supplement-note p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-ink);
+  }
+
+  .supplement-note .lead {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 800;
+    color: var(--color-wine);
+  }
+
+  .supplement-note .sep {
+    width: 1px;
+    align-self: stretch;
+    background: rgba(125, 57, 77, 0.22);
   }
 
   .legal {
@@ -762,6 +793,17 @@ const serviceJsonLd = formules.map((formule) => ({
     .hero-copy {
       max-width: none;
       min-width: 0;
+    }
+
+    .supplement-note {
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 20px;
+    }
+
+    .supplement-note .sep {
+      width: 100%;
+      height: 1px;
     }
 
     .profil-wide {
