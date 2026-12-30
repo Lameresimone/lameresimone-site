@@ -33,11 +33,9 @@ const jsonLd = {
       </p>
       <h1>Crédit d&rsquo;impôt &amp; avance immédiate</h1>
       <p class="intro">
-        {creditImpot.taux}% du coût de la prestation vous est remboursé sous forme de crédit d&rsquo;impôt.
-      </p>
-      <p class="coming-soon">
-        Avance immédiate : bientôt disponible. En attendant, le crédit d&rsquo;impôt de 50%* s&rsquo;obtient
-        dans votre déclaration de revenus de l&rsquo;année suivante.
+        Les prestations de préparation de repas à domicile ouvrent droit à un crédit d&rsquo;impôt de
+        {creditImpot.taux}%*. Avec l&rsquo;avance immédiate, il est déduit directement du paiement : vous
+        n&rsquo;avez pas à attendre votre déclaration de revenus.
       </p>
     </div>
   </section>
@@ -46,11 +44,11 @@ const jsonLd = {
     <div class="container principe-grid">
       <div class="principe-text">
         <p class="eyebrow">Le principe</p>
-        <h2>Un service à la personne, avec 50% de crédit d&rsquo;impôt</h2>
+        <h2>Un service à la personne avec {creditImpot.taux}% de crédit d&rsquo;impôt*</h2>
         <p>
           En tant que prestataire déclarée <strong>services à la personne</strong>, mes prestations de préparation
           de repas à domicile ouvrent droit à un crédit d&rsquo;impôt de <strong>{creditImpot.taux}%</strong> du
-          montant payé.
+          montant payé*.
         </p>
         <p>
           Concrètement : une prestation à {confort.prix.ponctuel.avant}&nbsp;&euro; ouvre droit à un crédit
@@ -61,8 +59,7 @@ const jsonLd = {
         <p>
           L&rsquo;avance immédiate est un service <strong>optionnel et gratuit</strong>, proposé par
           l&rsquo;Urssaf. Elle permet de déduire automatiquement votre crédit d&rsquo;impôt du coût de la
-          prestation, sans que vous ayez à avancer la somme. Grâce à l&rsquo;avance immédiate, vous ne payez
-          que la moitié de la prestation. Elle sera bientôt disponible pour mes prestations.
+          prestation, sans que vous ayez à avancer la somme. Elle est disponible pour mes prestations.
         </p>
       </div>
       <div class="principe-side">
@@ -82,7 +79,7 @@ const jsonLd = {
   <section class="how">
     <div class="container">
       <div class="how-head">
-        <p class="eyebrow eyebrow-light">Avec l&rsquo;avance immédiate (bientôt disponible)</p>
+        <p class="eyebrow eyebrow-light">L&rsquo;avance immédiate</p>
         <h2>Pas d&rsquo;avance, pas de paperasse</h2>
       </div>
       <div class="steps-grid">
@@ -108,15 +105,15 @@ const jsonLd = {
       </div>
       <div class="example-card">
         <div class="example-row">
-          <span class="label">{confort.nom} ({confort.nbPlats} plats)</span>
+          <span class="label">{confort.nom} ({confort.nbPlats} plats), sans option</span>
           <span class="value">{confort.prix.ponctuel.avant}&nbsp;&euro;</span>
         </div>
         <div class="example-row">
-          <span class="label">Crédit d&rsquo;impôt ({creditImpot.taux}%)</span>
+          <span class="label">Crédit d&rsquo;impôt de {creditImpot.taux}%*</span>
           <span class="value">&minus; {confort.prix.ponctuel.avant - confort.prix.ponctuel.client}&nbsp;&euro;</span>
         </div>
         <div class="example-row final">
-          <span class="label">Soit, après crédit d&rsquo;impôt*</span>
+          <span class="label">Reste à charge avec l&rsquo;avance immédiate</span>
           <span class="value">{confort.prix.ponctuel.client}&nbsp;&euro;</span>
         </div>
       </div>
@@ -210,23 +207,6 @@ const jsonLd = {
     color: rgba(255, 255, 255, 0.9);
     line-height: 1.55;
     max-width: 60ch;
-  }
-
-  /* Même traitement que la mention crédit d'impôt sur la page Offre : bloc
-     crème translucide, 8px de rayon, aucune nouvelle couleur. */
-  .coming-soon {
-    display: block;
-    width: fit-content;
-    max-width: 60ch;
-    margin-top: 1.25rem;
-    padding: 0.7rem 1rem;
-    border-radius: var(--radius-md);
-    background: rgba(250, 243, 237, 0.14);
-    border: 1px solid rgba(250, 243, 237, 0.4);
-    color: var(--color-cream);
-    font-size: 0.92rem;
-    font-weight: 500;
-    line-height: 1.5;
   }
 
   .principe {
