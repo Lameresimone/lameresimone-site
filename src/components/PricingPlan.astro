@@ -13,7 +13,7 @@ const { ponctuel, mensuel2, mensuel4 } = formule.prix;
 
 <div class="plan" data-plan={formule.id}>
   <h3>{formule.nom}</h3>
-  <span class="from">Tarif pour 4 personnes</span>
+  <span class="from">Tarif pour 4 personnes, hors prix des courses</span>
   <div class="price" data-real={ponctuel.avant} data-real2={mensuel2.avant} data-real4={mensuel4.avant}>
     <span class="price-amount">{ponctuel.avant}&nbsp;&euro;</span><span class="price-unit"> / séance</span>
   </div>
@@ -80,6 +80,7 @@ const { ponctuel, mensuel2, mensuel4 } = formule.prix;
   .from {
     font-size: 15px;
     font-weight: 600;
+    line-height: 1.35;
     color: rgba(250, 243, 237, 0.9);
     display: block;
     margin-top: 1.375rem;
